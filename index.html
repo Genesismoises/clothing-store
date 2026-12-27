@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lina's Clothing</title>
+<meta name="claude:search" content="A luxury-style online boutique for clothing: dresses, denim jackets, hoodies and shirts. Visitors scroll through a product gallery, choose sizes and build an order. Dark, cinematic design with champagne gold serif type and layered motion.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0b0a09;--coal:#151310;--ivory:#f2ece0;--gold:#c9a96a;--mute:#a49c8d;--line:rgba(201,169,106,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:300 16px/1.7 Jost,system-ui,sans-serif;background:var(--black);color:var(--ivory)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1}
+h2{font-size:clamp(2.6rem,6vw,5rem)}
+button,.btn{font:400 .95rem Jost,sans-serif;letter-spacing:.04em;background:transparent;color:var(--ivory);border:1px solid var(--gold);padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block;position:relative;overflow:hidden;isolation:isolate;transition:color .4s}
+button::before,.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+button:hover,.btn:hover{color:var(--black)}
+button:hover::before,.btn:hover::before{transform:none}
+:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.curtain{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.curtain{position:fixed;inset:0;z-index:50;background:var(--coal);display:grid;place-items:center;font:italic 300 clamp(3rem,10vw,7rem) 'Cormorant Garamond',serif;color:var(--gold);animation:lift 1s 1.5s cubic-bezier(.8,0,.15,1) forwards;pointer-events:none}
+.curtain span{animation:letters 1.3s both}
+@keyframes letters{from{opacity:0;letter-spacing:.5em;filter:blur(12px)}}
+@keyframes lift{to{transform:translateY(-100%);visibility:hidden}}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,106,.13),transparent 65%);pointer-events:none;z-index:1;translate:var(--x,-999px) var(--y,-999px)}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,52px);transition:background .4s}
+nav.solid{background:rgba(11,10,9,.88);backdrop-filter:blur(12px)}
+nav b{font:500 1.6rem 'Cormorant Garamond',serif;color:var(--gold)}
+nav button{padding:8px 18px}
+</style>
+<div class="curtain" aria-hidden="true"><span>Lina's</span></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<nav id="nav"><b>Lina's</b><button type="button" id="openCart">Your order (<span id="count">0</span>)</button></nav>
+
+<style>
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:100px clamp(18px,6vw,90px) 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:140%;height:60%;left:-20%;top:-20%;background:conic-gradient(from 180deg at 50% 0,transparent 40%,rgba(201,169,106,.17) 50%,transparent 60%);animation:beam 9s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+h1{font-size:clamp(3.8rem,9.5vw,9rem);position:relative}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .ln span{display:block;animation:up 1.2s 1.9s cubic-bezier(.16,1,.3,1) both}
+h1 .ln+.ln span{animation-delay:2.05s;font-style:italic;background:linear-gradient(100deg,#9c7b41 20%,#fff0c9 45%,#9c7b41 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1.2s 2.05s cubic-bezier(.16,1,.3,1) both,shine 5s linear infinite}
+@keyframes up{from{transform:translateY(110%)}}
+@keyframes shine{to{background-position:-250% 0}}
+.hero p{color:var(--mute);max-width:28em;margin:26px 0 34px;position:relative;animation:fade 1s 2.4s both}
+.hero .btn{animation:fade 1s 2.55s both}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+.stage{height:460px;display:grid;place-items:center;perspective:1100px;position:relative}
+.ring{position:absolute;width:390px;height:390px;border:1px solid var(--line);border-radius:50%;animation:spin 24s linear infinite}
+.ring::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);top:-4px;left:50%;box-shadow:0 0 20px 6px rgba(201,169,106,.6)}
+@keyframes spin{to{rotate:360deg}}
+.orbit{width:0;height:0;transform-style:preserve-3d;animation:turn 18s linear infinite}
+@keyframes turn{to{transform:rotateY(360deg)}}
+.orbit div{backface-visibility:hidden;position:absolute;width:150px;height:230px;left:-75px;top:-115px;border:1px solid var(--gold);background:linear-gradient(160deg,#2a251d,#0f0d0b);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;isolation:isolate;font:500 1.5rem/1.1 'Cormorant Garamond',serif;-webkit-box-reflect:below 14px linear-gradient(transparent 65%,rgba(255,255,255,.18))}
+.orbit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(.7)}
+.orbit small{font:300 .85rem Jost,sans-serif;color:var(--gold);margin-top:6px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{height:380px;transform:scale(.8)}}
+</style>
+<header class="hero">
+  <div>
+    <h1><span class="ln"><span>Dressed</span></span><span class="ln"><span>beautifully.</span></span></h1>
+    <p>Lina's Clothing. Dresses, denim and everyday layers, chosen to be worn often and kept for years.</p>
+    <a class="btn" href="#collection">View the collection</a>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="ring"></div><div class="orbit" id="orbit"></div></div>
+</header>
+
+<style>
+.band{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0}
+.band div{display:inline-block;animation:run 30s linear infinite;font:italic 300 clamp(2.4rem,6vw,5rem) 'Cormorant Garamond',serif;-webkit-text-stroke:1px var(--gold);color:transparent}
+.band div.rev{animation-direction:reverse;color:var(--ivory);-webkit-text-stroke:0;font-size:1.8rem}
+.band span{margin-right:60px}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div class="band" aria-hidden="true"><div id="b1"></div><br><div class="rev" id="b2"></div></div>
+
+<style>
+#collection{position:relative;z-index:2}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.intro{padding:0 clamp(18px,6vw,90px) 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.intro p{color:var(--mute);max-width:26em}
+.track{display:flex;gap:28px;width:max-content;padding:0 clamp(18px,6vw,90px);will-change:transform}
+.card{width:300px;flex:none;perspective:900px}
+.face{background:var(--coal);border:1px solid var(--line);transition:transform .25s,border-color .3s;position:relative;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,201,.16) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s;pointer-events:none}
+.card:hover .face::after{transform:translateX(120%)}
+.card:hover .face{border-color:var(--gold)}
+.pic{height:min(300px,38vh);display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,var(--tone),#0f0d0b 75%);position:relative;overflow:hidden}
+.pic em{font:300 8rem 'Cormorant Garamond',serif;color:rgba(242,236,224,.82);animation:float 5s ease-in-out infinite alternate}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover img{transform:scale(1.07)}
+@keyframes float{to{transform:translateY(-14px)}}
+.info{padding:20px}
+.info h3{font-size:1.75rem;min-height:2em}
+.info p{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--gold);font-size:1.2rem;gap:10px}
+.info button{padding:8px 18px}
+select{font:inherit;background:var(--coal);color:var(--ivory);border:1px solid var(--line);padding:6px}
+.progress{height:1px;background:var(--line);margin:30px clamp(18px,6vw,90px) 0}
+.progress i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media(max-width:600px){.card{width:240px}.intro p{display:none}}cd
+</style>
+<section id="collection"><div class="pin" id="pin">
+  <div class="intro"><h2>The collection</h2><p>Keep scrolling to move through the rail.</p></div>
+  <div class="track" id="track"></div>
+  <div class="progress"><i id="prog"></i></div>
+</div></section>
+
+<style>
+#visit{padding:140px clamp(18px,6vw,90px);text-align:center;position:relative;z-index:2;background:var(--black)}
+#visit p{color:var(--mute);margin:20px auto;max-width:32em}
+#status{color:var(--gold)!important;font-size:1.15rem}
+.rv{opacity:0;transform:translateY(60px);filter:blur(8px);transition:1.2s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none;filter:none}
+footer{border-top:1px solid var(--line);padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:.85rem}
+</style>
+<section id="visit"><div class="rv" id="rv">
+  <h2>Visit the boutique</h2>
+  <p>123 Sampaguita Street, Barangay Maligaya<br>Open daily, 10:00 AM to 8:00 PM. Fitting room available.</p>
+  <p id="status"></p>
+</div></section>
+<footer>demo by Gemo Digital. No real orders are sent. Photos from Unsplash.</footer>
+
+<style>
+.drawer{position:fixed;z-index:20;top:0;bottom:0;right:0;width:min(420px,100%);background:var(--coal);border-left:1px solid var(--gold);padding:calc(28px + env(safe-area-inset-top,0px)) 28px 28px;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:.6s cubic-bezier(.7,0,.2,1)}
+.drawer.open{transform:none;visibility:visible}
+.drawer h2{font-size:2.6rem}
+.drawer ul{list-style:none;flex:1;overflow:auto;margin:20px 0}
+.drawer li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.drawer li span{flex:1}
+.drawer li button{padding:0 10px}
+.total{font:300 2.2rem 'Cormorant Garamond',serif;margin-bottom:16px}
+</style>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <h2>Your order</h2>
+  <ul id="list"></ul>
+  <div class="total">Total ₱<span id="total">0</span></div>
+  <button type="button" id="closeCart">Continue browsing</button>
+</aside>
+
+<script>
+const $=id=>document.getElementById(id);
+// name, price, Unsplash photo id, backdrop colour
+const goods=[
+ ['Coral Occasion Dress',1890,'1678801868819-4e17d4ea7cde','#6e1b18'],
+ ['Classic Denim Jacket',1650,'1611312449408-fcece27cdbb7','#1d3461'],
+ ['Polka Dot Strap Dress',1290,'1617383619176-593fe8bfcde4','#27405f'],
+ ['Grey Pullover Hoodie',1150,'1556821840-3a63f95609a7','#3c3c3e'],
+ ['White Button-Up Dress',1490,'1532675432006-329c6fed7045','#4a4436'],
+ ['Washed Blue Jacket',1750,'1543076447-215ad9ba6923','#24505a'],
+ ['Cocoa Hoodie',1200,'1578768079052-aa76e52ff62e','#5a3a1f'],
+ ['Essential White Tee',450,'1778671394516-8270eac13c42','#55503f'],
+ ['White Long-Sleeve Shirt',890,'1580682312385-e94d8de1cf3c','#3f4a4c'],
+ ['White Polo Shirt',750,'1621773881532-fe65715b5137','#38501f']];
+const photo=(id,w)=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=75&w=${w}&auto=format&fit=crop`;
+
+$('orbit').innerHTML=[0,2,5,6,3].map((g,i)=>`<div style="transform:rotateY(${i*72}deg) translateZ(170px)">${goods[g][0]}<small>₱${goods[g][1].toLocaleString()}</small><img src="${photo(goods[g][2],400)}" alt="" onerror="this.remove()"></div>`).join('');
+$('b1').innerHTML=['Dresses','Denim','Hoodies','Shirts','Tees','New arrivals'].map(t=>`<span>${t}</span>`).join('').repeat(2);
+$('b2').innerHTML=['Open daily','Fitting room','Sizes S to L','Store pickup','New arrivals'].map(t=>`<span>${t} ✦</span>`).join('').repeat(4);
+$('track').innerHTML=goods.map((g,i)=>`<article class="card"><div class="face"><div class="pic" style="--tone:${g[3]}"><em aria-hidden="true">${g[0][0]}</em><img loading="lazy" src="${photo(g[2],700)}" alt="${g[0]}" onerror="this.remove()"></div><div class="info"><h3>${g[0]}</h3><p>₱${g[1].toLocaleString()}<select aria-label="Size for ${g[0]}"><option>S</option><option selected>M</option><option>L</option></select><button type="button" data-add="${i}">Add</button></p></div></div></article>`).join('');
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sec=$('collection'),pin=$('pin'),track=$('track');
+let dist=0;
+function size(){dist=Math.max(0,track.scrollWidth-innerWidth);sec.style.height=pin.offsetHeight+dist+'px';move()}
+function move(){
+  const p=dist?Math.max(0,Math.min(1,-sec.getBoundingClientRect().top/dist)):0;
+  track.style.transform=`translateX(${-p*dist}px)`;$('prog').style.transform=`scaleX(${p})`;
+  $('nav').classList.toggle('solid',scrollY>40);
+}
+addEventListener('scroll',move,{passive:true});addEventListener('resize',size);size();document.fonts.ready.then(size);
+track.addEventListener('focusin',e=>{if(!e.target.matches(":focus-visible"))return;const c=e.target.closest(".card");pin.scrollLeft=0;scrollTo({top:sec.offsetTop+Math.min(dist,Math.max(0,c.offsetLeft-60)),behavior:'instant'})});
+
+if(!still&&matchMedia('(pointer:fine)').matches){
+  addEventListener('pointermove',e=>{$('glow').style.setProperty('--x',e.clientX+'px');$('glow').style.setProperty('--y',e.clientY+'px')});
+  document.querySelectorAll('.card').forEach(c=>{
+    const f=c.firstChild;
+    c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg)`};
+    c.onpointerleave=()=>f.style.transform='';
+  });
+}
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$('rv').classList.add('in');o.disconnect()}},{threshold:.2}).observe($('rv'));
+
+let cart={};
+function drawCart(){
+  const rows=Object.entries(cart).map(([k,n])=>{const [i,z]=k.split(':');return{k,n,z,g:goods[i]}}).filter(r=>r.g&&r.z);
+  $('count').textContent=rows.reduce((s,r)=>s+r.n,0);
+  $('total').textContent=rows.reduce((s,r)=>s+r.n*r.g[1],0).toLocaleString();
+  $('list').innerHTML=rows.map(r=>`<li><span>${r.n} × ${r.g[0]}, size ${r.z}</span>₱${(r.n*r.g[1]).toLocaleString()}<button type="button" data-less="${r.k}" aria-label="Remove one ${r.g[0]}">−</button></li>`).join('')||'<li>Your order is empty. Add something from the collection.</li>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.add){const k=b.dataset.add+':'+b.previousElementSibling.value;cart[k]=(cart[k]||0)+1;drawCart();b.textContent='Added';setTimeout(()=>b.textContent='Add',900)}
+  if(b.dataset.less){if(!--cart[b.dataset.less])delete cart[b.dataset.less];drawCart()}
+  if(b.id==='openCart')$('drawer').classList.add('open');
+  if(b.id==='closeCart')$('drawer').classList.remove('open');
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('drawer').classList.remove('open')});
+
+const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Manila'}).format(new Date());
+$('status').textContent=h>=10&&h<20?'We are open now.':'We are closed now and open again at 10:00 AM.';
+
+function start(d){cart=d.cart||{};drawCart()}
+window.claude?.hot?.snapshot(()=>({cart}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
